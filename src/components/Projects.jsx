@@ -1,107 +1,58 @@
 import { useState } from 'react';
-import { ArrowUpRight, FolderGit2, Github, Info } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selected, setSelected] = useState(null);
 
   return (
-    <section
-      id="what-i-did"
-      className="border-t border-indigo-200/60 py-20 dark:border-indigo-400/15"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            04 / What I Did
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Full-Stack Software Engineering Projects
-          </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-            End-to-end web applications built with React, Tailwind CSS, Java, Spring Boot, MySQL, and MongoDB. Click
-            any project to inspect its features and architecture.
+    <section id="what-i-did" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <h2 className="display text-6xl text-bone sm:text-8xl">Selected work</h2>
+          <p className="max-w-sm text-lg leading-relaxed text-lichen">
+            Two full-stack systems I designed and built end to end. Open one to see how it works.
           </p>
-        </div>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <article
-              key={project.id}
-              className="group flex flex-col justify-between rounded-2xl border border-indigo-200/60 bg-white p-6 transition hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 dark:border-indigo-400/15 dark:bg-[#0f1229]/80 sm:p-7"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
-                    <FolderGit2 className="h-3.5 w-3.5" />
-                    {project.language}
-                  </span>
-                  <span className="font-mono text-xs text-slate-400">{project.year}</span>
-                </div>
-
-                <h3 className="mt-4 font-display text-2xl font-bold text-slate-900 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
-                  {project.title}
-                </h3>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {project.tagline}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.metrics.map((metric) => (
-                    <span
-                      key={metric}
-                      className="rounded-md bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-violet-700 dark:text-violet-300"
-                    >
-                      {metric}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {project.techStack.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:border-indigo-400/15 dark:text-slate-400"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.techStack.length > 6 && (
-                    <span className="rounded-md border border-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-indigo-400/15">
-                      +{project.techStack.length - 6}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-indigo-400/15">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 transition hover:text-violet-500 dark:text-indigo-400"
-                >
-                  <Info className="h-3.5 w-3.5" />
-                  Architecture &amp; Features
-                </button>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  View Code
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ul className="mt-14 border-t border-moss-line">
+        {PROJECTS.map((project) => {
+          const [name, kind] = project.title.split(' — ');
+          return (
+            <li key={project.id} className="border-b border-moss-line">
+              <button
+                type="button"
+                onClick={() => setSelected(project)}
+                className="fill-row group block w-full text-left text-bone"
+              >
+                <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:py-14">
+                  <div className="lg:col-span-6">
+                    <span className="text-[15px] text-lichen transition-colors group-hover:text-night/70 group-focus-visible:text-night/70">
+                      {kind} &middot; {project.year}
+                    </span>
+                    <h3 className="display mt-2 text-5xl sm:text-7xl">{name}</h3>
+                  </div>
+                  <div className="lg:col-span-5">
+                    <p className="text-lg leading-relaxed">{project.tagline}</p>
+                    <p className="mt-4 text-[15px] text-lichen transition-colors group-hover:text-night/70 group-focus-visible:text-night/70">
+                      {project.techStack.slice(0, 5).join(', ')}
+                    </p>
+                  </div>
+                  <div className="hidden justify-end lg:col-span-1 lg:flex">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-current transition-transform duration-500 group-hover:rotate-90">
+                      <Plus className="h-6 w-6" />
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

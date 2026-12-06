@@ -2,14 +2,17 @@ import { PROFILE } from '../data/portfolioData';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-indigo-200/60 py-8 dark:border-indigo-400/15">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-6">
-        <p>
-          &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React, Vite &amp; Tailwind CSS.
-        </p>
-        <p className="font-mono text-slate-600 dark:text-slate-300">
-          &ldquo;{PROFILE.motto}&rdquo;
-        </p>
+    <footer className="overflow-hidden bg-turmeric text-night">
+      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+        <p className="display text-[15vw] lg:text-[11rem]">{PROFILE.motto}</p>
+        <div className="flex flex-col justify-between gap-3 border-t border-night/20 py-6 text-[15px] sm:flex-row">
+          <p>
+            &copy; {new Date().getFullYear()} {PROFILE.name}
+          </p>
+          <a href="#top" className="font-semibold underline-offset-4 hover:underline">
+            Back to top
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -1,101 +1,88 @@
-import { useEffect } from 'react';
-import { CheckCircle2, ExternalLink, Github, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowUpRight, X } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
+  const closeRef = useRef(null);
+
   useEffect(() => {
     if (!project) return undefined;
-    const handleKeyDown = (event) => {
+    const onKey = (event) => {
       if (event.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [project, onClose]);
 
   if (!project) return null;
+  const [name, kind] = project.title.split(' — ');
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#08091a]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-night/70 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-project-title"
+      aria-labelledby="project-title"
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-indigo-200 bg-white p-6 shadow-2xl dark:border-indigo-400/20 dark:bg-[#0f1229] sm:p-8"
+        className="panel-in h-full w-full max-w-2xl overflow-y-auto bg-moss px-6 py-8 sm:px-12 sm:py-12"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <span className="inline-block rounded-md bg-indigo-500/10 px-2.5 py-1 font-mono text-xs font-medium text-indigo-700 dark:text-indigo-300">
-              {project.category} &bull; {project.year}
-            </span>
-            <h3
-              id="modal-project-title"
-              className="mt-2.5 font-display text-2xl font-bold text-slate-900 dark:text-white"
-            >
-              {project.title}
-            </h3>
-          </div>
+        <div className="flex items-start justify-between gap-6">
+          <p className="text-[15px] text-lichen">
+            {kind} &middot; {project.year}
+          </p>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:bg-indigo-50 hover:text-slate-900 dark:border-indigo-400/15 dark:text-slate-400 dark:hover:bg-indigo-500/10 dark:hover:text-white"
+            className="rounded-full border border-moss-line p-2.5 text-bone transition-colors hover:border-turmeric hover:text-turmeric"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-          {project.summary}
-        </p>
+        <h3 id="project-title" className="display mt-4 text-6xl text-bone sm:text-7xl">
+          {name}
+        </h3>
+        <p className="mt-6 text-lg leading-relaxed text-bone">{project.summary}</p>
 
-        <div className="mt-6">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Key Engineering Highlights
-          </h4>
-          <ul className="mt-3 space-y-2.5">
-            {project.highlights.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {project.metrics.map((m) => (
+            <span key={m} className="rounded-full bg-turmeric px-3.5 py-1.5 text-sm font-semibold text-night">
+              {m}
+            </span>
+          ))}
         </div>
 
-        <div className="mt-6">
-          <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Technologies &amp; Architecture
-          </h4>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg border border-slate-200 bg-indigo-50/50 px-2.5 py-1 font-mono text-xs text-slate-700 dark:border-indigo-400/15 dark:bg-indigo-500/10 dark:text-slate-200"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+        <h4 className="mt-12 text-xl font-semibold text-turmeric">What I built</h4>
+        <ul className="mt-4 space-y-4">
+          {project.highlights.map((point) => (
+            <li key={point} className="border-l-2 border-moss-line pl-4 leading-relaxed text-lichen">
+              {point.replaceAll('`', '')}
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5 dark:border-indigo-400/15">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-indigo-400 hover:to-violet-400"
-          >
-            <Github className="h-4 w-4" />
-            View Repository
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
+        <h4 className="mt-12 text-xl font-semibold text-turmeric">Built with</h4>
+        <p className="mt-4 leading-relaxed text-bone">{project.techStack.join(', ')}</p>
+
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-12 inline-flex items-center gap-2 rounded-full bg-turmeric px-6 py-3 font-semibold text-night transition-colors hover:bg-laterite"
+        >
+          View code on GitHub
+          <ArrowUpRight className="h-5 w-5" />
+        </a>
       </div>
     </div>
   );

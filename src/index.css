@@ -1,42 +1,150 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-night: #0a1712;
+  --color-moss: #12261e;
+  --color-moss-line: #21392f;
+  --color-turmeric: #f4b43a;
+  --color-laterite: #e2643a;
+  --color-bone: #eee7d7;
+  --color-lichen: #93a89a;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+}
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-night);
+  }
+
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
+    font-variation-settings: 'opsz' 14;
+    background: var(--color-night);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', sans-serif;
+  ::selection {
+    background: var(--color-turmeric);
+    color: var(--color-night);
   }
 
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+  :focus-visible {
+    outline: 2px solid var(--color-turmeric);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
-}
 
-.bg-grid-pattern {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
-}
-
-.dark .bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(129, 140, 248, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
-}
-
-@keyframes subtle-pulse {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.85;
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 }
 
-.animate-glow {
-  animation: subtle-pulse 6s ease-in-out infinite;
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96, 'wdth' 75;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+}
+
+.hero-name {
+  font-size: min(37vw, 31.5rem);
+  line-height: 0.86;
+  padding-bottom: 0.02em;
+}
+
+/* Hero name: letters rise in sequence once, on load */
+.rise > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade 0.8s ease 1.1s forwards;
+}
+
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tech stack band */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Project rows fill from the left on hover/focus */
+.fill-row {
+  background-image: linear-gradient(var(--color-turmeric), var(--color-turmeric));
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+}
+
+.fill-row:hover,
+.fill-row:focus-visible {
+  background-size: 100% 100%;
+  color: var(--color-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise > span,
+  .fade-in {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .marquee {
+    animation: none;
+  }
+
+  .fill-row {
+    transition: none;
+  }
+}
+
+/* Project detail panel slides in from the right */
+.panel-in {
+  animation: panel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in {
+    animation: none;
+  }
 }

@@ -1,117 +1,78 @@
-import { useState } from 'react';
-import { Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
-  { label: 'About Me', href: '#about' },
-  { label: 'My Journey', href: '#journey' },
-  { label: 'What I Can Do', href: '#what-i-can-do' },
-  { label: 'What I Did', href: '#what-i-did' },
-  { label: "Let's Work Together", href: '#contact' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#what-i-did' },
+  { label: 'Skills', href: '#what-i-can-do' },
+  { label: 'Journey', href: '#journey' },
 ];
 
-export default function Navbar({ isDark, onToggleTheme }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-indigo-200/60 bg-[#f8f9ff]/85 backdrop-blur-xl dark:border-indigo-500/15 dark:bg-[#08091a]/80">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <a
-          href="#top"
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/10 font-mono text-sm font-semibold text-indigo-600 transition group-hover:bg-indigo-500/20 dark:text-indigo-400">
-            {PROFILE.initials}
-          </span>
-          <span className="font-display">
-            {PROFILE.shortName}
-            <span className="text-violet-500">.</span>
-          </span>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled || open ? 'bg-night/90 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+        <a href="#top" className="text-lg font-bold tracking-tight text-bone">
+          {PROFILE.shortName}
+          <span className="text-turmeric">.</span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+              className="text-[15px] text-lichen transition-colors hover:text-bone"
             >
               {link.label}
             </a>
           ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
           <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub Profile"
-            className="hidden rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-indigo-400/15 dark:text-slate-300 dark:hover:text-indigo-400 sm:inline-flex"
+            href="#contact"
+            className="rounded-full bg-turmeric px-5 py-2 text-[15px] font-semibold text-night transition-colors hover:bg-laterite"
           >
-            <Github className="h-4 w-4" />
+            Hire me
           </a>
-          <a
-            href={PROFILE.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn Profile"
-            className="hidden rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-indigo-400/15 dark:text-slate-300 dark:hover:text-indigo-400 sm:inline-flex"
-          >
-            <Linkedin className="h-4 w-4" />
-          </a>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label="Toggle color theme"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-indigo-500/40 hover:text-indigo-600 dark:border-indigo-400/15 dark:text-slate-300 dark:hover:text-indigo-400"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 dark:border-indigo-400/15 dark:text-slate-300 md:hidden"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
         </div>
-      </div>
 
-      {mobileOpen && (
-        <div className="border-t border-indigo-200/60 bg-white px-4 py-4 dark:border-indigo-500/15 dark:bg-[#0f1229] md:hidden">
-          <div className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-indigo-50 dark:text-slate-200 dark:hover:bg-indigo-500/10"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mt-2 flex items-center gap-3 border-t border-slate-200 pt-3 dark:border-indigo-500/15">
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
-              >
-                <Github className="h-4 w-4" /> GitHub
-              </a>
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300"
-              >
-                <Linkedin className="h-4 w-4" /> LinkedIn
-              </a>
-            </div>
-          </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          className="rounded-full p-2 text-bone md:hidden"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="border-t border-moss-line px-5 pb-8 pt-4 md:hidden">
+          {[...NAV_LINKS, { label: 'Contact', href: '#contact' }].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="display block py-2 text-5xl text-bone"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
     </header>
