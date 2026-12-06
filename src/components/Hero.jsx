@@ -30,17 +30,17 @@ export default function Hero({ githubStats }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href="#projects"
+                href="#what-i-did"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-400 hover:to-violet-400"
               >
-                Explore Projects
+                What I Did
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-indigo-500/50 hover:text-indigo-600 dark:border-indigo-400/20 dark:bg-white/5 dark:text-slate-100 dark:hover:text-indigo-300"
               >
-                Get in Touch
+                Let&apos;s Work Together
               </a>
               <a
                 href={PROFILE.githubUrl}

@@ -35,10 +35,10 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-              04 / Contact
+              05 / Let&apos;s Work Together
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Let&apos;s build something great together.
+              Let&apos;s work together.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               I&apos;m currently a third-year Computer Science undergraduate seeking a Software Engineering internship

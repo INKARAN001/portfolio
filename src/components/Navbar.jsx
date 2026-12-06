@@ -3,11 +3,11 @@ import { Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About Me', href: '#about' },
+  { label: 'My Journey', href: '#journey' },
+  { label: 'What I Can Do', href: '#what-i-can-do' },
+  { label: 'What I Did', href: '#what-i-did' },
+  { label: "Let's Work Together", href: '#contact' },
 ];
 
 export default function Navbar({ isDark, onToggleTheme }) {
