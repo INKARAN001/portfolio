@@ -1,40 +1,20 @@
-# Inkaran Kanagalingam — Software Engineering Portfolio
+# Inkaran Kanagalingam
 
-Personal portfolio built with **React 18**, **Vite**, **Tailwind CSS v4**, and **Lucide Icons** using a **Midnight Indigo & Violet** theme (with light/dark mode toggle).
+Third-year Computer Science undergraduate at SLIIT, looking for a software engineering internship in frontend, backend, DevOps, QA or business analysis.
 
-## Local Development
+**Portfolio:** [inkaran-portfolio.vercel.app](https://inkaran-portfolio.vercel.app)\
+**LinkedIn:** [linkedin.com/in/inkaran-kanagalingam](https://www.linkedin.com/in/inkaran-kanagalingam)
 
-```bash
-npm install
-npm run dev
-```
+## My work
 
-## Production Build
+**[A1 Academy](https://github.com/IT24101853-AkashD/A1-Academy)**, team project\
+Online learning and tutoring platform with role-based access for admins, teachers and students.\
+React, ASP.NET Core, PostgreSQL, Kafka, Docker, GitHub Actions, Azure. I wrote the xUnit and Selenium tests, ran the JMeter load tests and worked on the CI/CD pipeline.
 
-```bash
-npm run build
-npm run preview
-```
+**[Gift Mart](https://github.com/INKARAN001/GIFT-MART)**, team project\
+Online gift shop with Stripe payments, Google Maps delivery tracking, JWT sign-in and PDF invoices.\
+React, Tailwind CSS, Spring Boot, MongoDB.
 
-## Deploy to Vercel (Get a Recruiter Link)
-
-### Option A: Deploy via GitHub + Vercel (Recommended — Auto-deploys on every push)
-1. Create a new repository on GitHub (e.g., `portfolio`) at https://github.com/new.
-2. Push this local repository to GitHub:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/INKARAN001/portfolio.git
-   git push -u origin main
-   ```
-3. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub, select your `portfolio` repository, and click **Deploy** (Vercel auto-detects Vite using `vercel.json`).
-4. Share your live `https://<project-name>.vercel.app` link with recruiters!
-
-### Option B: Instant Deploy via Vercel CLI
-```bash
-npx vercel --prod
-```
-Follow the browser login prompt on first run, accept the defaults, and Vercel will output your live production URL immediately.
-
-## Customize Content
-
-All profile details, contact links, projects, skills, and coursework live in [`src/data/portfolioData.js`](src/data/portfolioData.js).
+**[Nadchathra Mahal](https://github.com/INKARAN001/Nadchathra-Mahal)**, team project\
+Hall booking system with separate user, manager and admin roles, catering add-ons and an approval flow.\
+Spring Boot, Spring Security, JPA, MySQL, Thymeleaf.
