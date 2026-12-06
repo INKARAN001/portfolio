@@ -1,0 +1,340 @@
+export const PROFILE = {
+  name: 'Inkaran Kanagalingam',
+  shortName: 'Inkaran',
+  initials: 'IK',
+  title: '3rd Year Computer Science Undergraduate',
+  subtitle: 'Software Engineering • Full-Stack Development • Aspiring Data Engineer',
+  motto: 'Finish What You Start.',
+  availability: 'Seeking SE Internships (Frontend • Backend • DevOps • QA • BA)',
+  location: 'Sri Lanka',
+  university: 'SLIIT — Faculty of Computing',
+  studentId: 'IT24102182',
+  email: 'inkarankanagalingam@gmail.com',
+  phone: '+94 77 085 2489',
+  githubUsername: 'INKARAN001',
+  githubUrl: 'https://github.com/INKARAN001',
+  linkedinUrl: 'https://www.linkedin.com/in/inkaran-kanagalingam',
+  avatarUrl: '/profile.jpg',
+  bio: 'Third-year Computer Science undergraduate focused on practical Software Engineering across Frontend, Backend, DevOps, QA, and Business Analysis. Experienced in building full-stack web platforms with React, Tailwind CSS, Java, Spring Boot, MySQL, and MongoDB—while actively building skills toward Data Engineering.',
+};
+
+export const HIGHLIGHTS = [
+  {
+    label: 'Academic Standing',
+    value: 'Year 3, Sem 1',
+    detail: 'BSc (Hons) in Computer Science — SLIIT',
+  },
+  {
+    label: 'Internship Target',
+    value: 'SE Roles',
+    detail: 'Frontend, Backend, DevOps, QA & BA',
+  },
+  {
+    label: 'Core Stack',
+    value: 'React & Spring',
+    detail: 'Java 17, Tailwind CSS, MySQL, MongoDB',
+  },
+  {
+    label: 'Building Toward',
+    value: 'Data Engineering',
+    detail: 'SQL, Data Modeling, Python & Pipelines',
+  },
+];
+
+export const PROJECTS = [
+  {
+    id: 'gift-mart',
+    title: 'Gift Mart — Full-Stack E-Commerce Platform',
+    category: 'Full-Stack Web',
+    featured: true,
+    year: '2026',
+    tagline: 'End-to-end online gift shopping platform with Stripe payments, Google Maps tracking, JWT auth, and PDF invoicing.',
+    summary:
+      'A decoupled full-stack e-commerce web application built for seamless browsing, cart & wishlist management, transparent checkout pricing, live delivery tracking, and complete admin inventory & order control.',
+    repoUrl: 'https://github.com/INKARAN001/GIFT-MART',
+    language: 'Java / React',
+    techStack: [
+      'React 18',
+      'Vite',
+      'Tailwind CSS',
+      'Spring Boot 3.2',
+      'MongoDB',
+      'Spring Security (JWT)',
+      'Stripe SDK',
+      'Google Maps API',
+      'jsPDF',
+      'Render / Vercel',
+    ],
+    metrics: ['Stripe Checkout', 'Google Maps Tracking', 'PDF Invoices'],
+    highlights: [
+      'Engineered a responsive React 18 + Vite + Tailwind CSS storefront connected via Axios to a Spring Boot 3.2 & MongoDB REST backend.',
+      'Implemented JWT authentication, email verification, password reset flows, and role-protected admin analytics & catalog management.',
+      'Integrated Stripe Payment processing alongside dynamic Google Maps distance-based shipping calculation and downloadable jsPDF invoices.',
+      'Configured automated event-reminder & order notifications via Gmail SMTP and cloud deployment readiness with Render (`render.yaml`) and Vercel.',
+    ],
+  },
+  {
+    id: 'nadchathra-mahal',
+    title: 'Nadchathra Mahal — Hall Booking System',
+    category: 'Full-Stack Web',
+    featured: true,
+    year: '2026',
+    tagline: 'Multi-role venue & catering reservation platform built with Spring Boot, JPA/Hibernate, Thymeleaf, and MySQL.',
+    summary:
+      'A comprehensive hall management system covering customer multi-stage reservations, manager hall & catering inventory controls, and administrator approval, feedback moderation, and monitoring workflows.',
+    repoUrl: 'https://github.com/INKARAN001/Nadchathra-Mahal',
+    language: 'Java / Spring Boot',
+    techStack: [
+      'Java 17',
+      'Spring Boot 3.2',
+      'Spring MVC',
+      'Spring Security',
+      'Spring Data JPA',
+      'MySQL 8.0',
+      'Thymeleaf',
+      'Maven',
+      'Spring Boot Test',
+    ],
+    metrics: ['3-Role RBAC', 'MySQL + JPA', 'Approval & Refund Flow'],
+    highlights: [
+      'Designed clear business workflows across three user roles (User, Manager, Admin) secured with Spring Security and role-based access control.',
+      'Implemented a multi-stage hall booking process with time-slot availability checks, food-item add-ons, pre-approval edits, and cancellation refunds.',
+      'Built an admin operations suite for user verification, booking approvals, feedback moderation, messaging, login tracking, and system health monitoring.',
+      'Structured relational persistence with Hibernate/Spring Data JPA, MySQL 8.0, and automated database recreation/initialization scripts.',
+    ],
+  },
+];
+
+export const TARGET_ROLES = [
+  {
+    title: 'Frontend & Full-Stack Dev',
+    detail: 'React 18, Vite, Tailwind CSS, JavaScript (ES6+), responsive UI design, and REST API integration.',
+  },
+  {
+    title: 'Backend Development',
+    detail: 'Java 17, Spring Boot 3.2, Spring Security (JWT), JPA/Hibernate, MySQL, and MongoDB.',
+  },
+  {
+    title: 'DevOps & QA',
+    detail: 'Git/GitHub workflows, Render/Vercel deployment configs, SDLC testing, and Spring Boot Test.',
+  },
+  {
+    title: 'Business Analysis & Data Eng',
+    detail: 'OOAD requirements modeling, SQL/NoSQL schema design, Python, and building toward ETL pipelines.',
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    title: 'Frontend Development',
+    accent: 'emerald',
+    skills: [
+      'React 18',
+      'Vite',
+      'Tailwind CSS',
+      'JavaScript (ES6+)',
+      'HTML5 & CSS3',
+      'Thymeleaf',
+      'Axios',
+      'UI / UX & HCI Principles',
+    ],
+  },
+  {
+    title: 'Backend & API Engineering',
+    accent: 'cyan',
+    skills: [
+      'Java 17',
+      'Spring Boot 3.2',
+      'Spring MVC',
+      'Spring Security & JWT',
+      'Spring Data JPA / Hibernate',
+      'RESTful API Design',
+      'Maven',
+      'Gmail SMTP & Stripe SDK',
+    ],
+  },
+  {
+    title: 'Databases & Data Engineering Path',
+    accent: 'violet',
+    skills: [
+      'MySQL 8.0',
+      'MongoDB',
+      'Relational Data Modeling',
+      'SQL Querying & Transactions',
+      'Python',
+      'Probability & Statistics',
+      'Data Pipelines (Learning)',
+      'Graphical Visualization',
+    ],
+  },
+  {
+    title: 'DevOps, QA & Business Analysis',
+    accent: 'amber',
+    skills: [
+      'Git & GitHub',
+      'Render & Vercel Deployment',
+      'Spring Boot Test',
+      'SDLC & Agile Methodologies',
+      'OOAD & System Modeling',
+      'Software Process Modelling',
+      'Requirements & Workflow Design',
+      'Technical Documentation',
+    ],
+  },
+];
+
+export const JOURNEY = [
+  {
+    period: 'Year 3 — Sem 1 (Current)',
+    role: 'BSc (Hons) in Computer Science',
+    organization: 'SLIIT — Faculty of Computing',
+    description:
+      'Studying Advanced Software Engineering, Intelligent Systems, Graphical Visualization, Case Study Project, and Professional Skills—preparing for a Semester 2 Software Engineering internship while building toward Data Engineering.',
+    tags: ['Advanced SE', 'Data & Visualization', 'Internship Ready'],
+  },
+  {
+    period: 'Year 2',
+    role: 'Software Engineering, Data & Systems Core',
+    organization: 'SLIIT — Faculty of Computing',
+    description:
+      'Completed 10 core modules spanning Database Management Systems, Software Engineering, OOAD, Human-Computer Interaction, Design & Analysis of Algorithms, Computer Networks, Operating Systems, and Statistics.',
+    tags: ['DBMS & SQL', 'OOAD & QA', 'Algorithms'],
+  },
+  {
+    period: 'Year 1',
+    role: 'Programming, Web & Data Foundations',
+    organization: 'SLIIT — Faculty of Computing',
+    description:
+      'Built strong fundamentals across Programming (IT1010), OOP (IT1050/IT2030), Software Process Modelling (IT1060), Internet & Web Technologies (IT1100), Data Modelling (IT1090), and DBMS (IT2040).',
+    tags: ['OOP', 'Web Technologies', 'Data Modelling'],
+  },
+];
+
+export const ACADEMIC_CURRICULUM = [
+  {
+    id: 'year-3',
+    tabLabel: 'Year 3 (Current)',
+    heading: 'Year 3, Semester 1 — Advanced SE & Industry Readiness',
+    summary:
+      'Six core modules bridging enterprise software architecture, AI, visualization, and professional readiness ahead of the Semester 2 internship.',
+    semesters: [
+      {
+        name: 'Semester 1 (6 Core Modules)',
+        modules: [
+          {
+            name: 'Advanced Software Engineering',
+            detail: 'Enterprise-scale software architecture, design patterns, and quality assurance.',
+          },
+          {
+            name: 'Intelligent Systems',
+            detail: 'Artificial intelligence concepts, knowledge representation, reasoning, and search algorithms.',
+          },
+          {
+            name: 'Parallel Computing',
+            detail: 'Multi-core architectures, concurrent programming models, and high-performance computing.',
+          },
+          {
+            name: 'Graphical Visualization',
+            detail: 'Visual representation of data, rendering pipelines, and interactive computer graphics principles.',
+          },
+          {
+            name: 'Case Study Project',
+            detail: 'Practical, team-based project applying software engineering and CS principles to a real-world problem.',
+          },
+          {
+            name: 'Professional Skills',
+            detail: 'Workplace communication, leadership, ethics, and career preparation ahead of Semester 2 internship.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'year-2',
+    tabLabel: 'Year 2',
+    heading: 'Year 2 — Core Computer Science Foundations (10 Modules)',
+    summary:
+      'Solid grounding in software engineering, database systems, OOAD, HCI, algorithms, and systems architecture across two semesters.',
+    semesters: [
+      {
+        name: 'Semester 1',
+        modules: [
+          {
+            name: 'Computer Networks',
+            detail: 'Network protocols, layered architectures, and data communication.',
+          },
+          {
+            name: 'Object Oriented Analysis and Design',
+            detail: 'Modeling complex software systems using object-oriented principles.',
+          },
+          {
+            name: 'Design and Analysis of Algorithms',
+            detail: 'Algorithm efficiency, asymptotic complexity, and optimization techniques.',
+          },
+          {
+            name: 'Database Management Systems',
+            detail: 'Relational database design, SQL querying, and transaction management.',
+          },
+          {
+            name: 'Probability and Statistics',
+            detail: 'Statistical methods and probability theory applied to computing.',
+          },
+        ],
+      },
+      {
+        name: 'Semester 2',
+        modules: [
+          {
+            name: 'Operating Systems',
+            detail: 'Process management, scheduling, memory allocation, and file systems.',
+          },
+          {
+            name: 'Programming Paradigms',
+            detail: 'Comparative study of procedural, object-oriented, functional, and logic styles.',
+          },
+          {
+            name: 'Distributed Systems',
+            detail: 'Networked computing architectures, concurrency, and fault tolerance.',
+          },
+          {
+            name: 'Software Engineering',
+            detail: 'Software development lifecycle, agile methodologies, and systematic testing.',
+          },
+          {
+            name: 'Human Computer Interaction',
+            detail: 'User interface design, usability engineering, and user experience principles.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'year-1',
+    tabLabel: 'Year 1',
+    heading: 'Year 1 — Programming, Mathematics & Computing Essentials',
+    summary:
+      'Builds foundational knowledge in programming, algorithms, and mathematics with hands-on problem-solving and teamwork skills.',
+    semesters: [
+      {
+        name: 'Semester 1',
+        modules: [
+          { code: 'IT1010', credits: '4 Credits', name: 'Introduction to Programming' },
+          { code: 'IT1020', credits: '4 Credits', name: 'Introduction to Computer Systems' },
+          { code: 'IT1030', credits: '4 Credits', name: 'Mathematics for Computing' },
+          { code: 'IT1050', credits: '4 Credits', name: 'Object Oriented Concepts' },
+          { code: 'IT1060', credits: '4 Credits', name: 'Software Process Modelling' },
+        ],
+      },
+      {
+        name: 'Semester 2',
+        modules: [
+          { code: 'IT1090', credits: '4 Credits', name: 'Information Systems and Data Modelling' },
+          { code: 'IT1100', credits: '4 Credits', name: 'Internet and Web Technologies' },
+          { code: 'IT2020', credits: '4 Credits', name: 'Software Engineering' },
+          { code: 'IT2030', credits: '4 Credits', name: 'Object Oriented Programming' },
+          { code: 'IT2040', credits: '4 Credits', name: 'Data Base Management Systems' },
+        ],
+      },
+    ],
+  },
+];
