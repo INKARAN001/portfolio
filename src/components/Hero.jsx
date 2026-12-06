@@ -23,7 +23,7 @@ export default function Hero() {
           </p>
           <p className="mt-4 text-xl font-medium leading-snug text-bone sm:text-[1.75rem] sm:leading-[1.25]">
             Third-year computer science student at SLIIT. I build full-stack web apps with React and Spring Boot,
-            and I&apos;m training to become a data engineer.
+            and ship them with automated tests and CI/CD.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a

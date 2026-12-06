@@ -12,7 +12,7 @@ export default function Projects() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <h2 className="display text-6xl text-bone sm:text-8xl">Selected work</h2>
           <p className="max-w-sm text-lg leading-relaxed text-lichen">
-            Two full-stack systems I designed and built end to end. Open one to see how it works.
+            Full-stack systems I built as part of a team. Open one to see how it works.
           </p>
         </div>
       </div>
@@ -31,6 +31,7 @@ export default function Projects() {
                   <div className="lg:col-span-6">
                     <span className="text-[15px] text-lichen transition-colors group-hover:text-night/70 group-focus-visible:text-night/70">
                       {kind} &middot; {project.year}
+                      {project.role && <> &middot; {project.role}</>}
                     </span>
                     <h3 className="display mt-2 text-5xl sm:text-7xl">{name}</h3>
                   </div>

@@ -37,6 +37,7 @@ export default function ProjectModal({ project, onClose }) {
         <div className="flex items-start justify-between gap-6">
           <p className="text-[15px] text-lichen">
             {kind} &middot; {project.year}
+            {project.role && <> &middot; {project.role}</>}
           </p>
           <button
             ref={closeRef}
@@ -62,7 +63,7 @@ export default function ProjectModal({ project, onClose }) {
           ))}
         </div>
 
-        <h4 className="mt-12 text-xl font-semibold text-turmeric">What I built</h4>
+        <h4 className="mt-12 text-xl font-semibold text-turmeric">{project.highlightsTitle ?? 'What I did'}</h4>
         <ul className="mt-4 space-y-4">
           {project.highlights.map((point) => (
             <li key={point} className="border-l-2 border-moss-line pl-4 leading-relaxed text-lichen">

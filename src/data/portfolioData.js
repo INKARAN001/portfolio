@@ -3,7 +3,7 @@ export const PROFILE = {
   shortName: 'Inkaran',
   initials: 'IK',
   title: '3rd Year Computer Science Undergraduate',
-  subtitle: 'Software Engineering • Full-Stack Development • Aspiring Data Engineer',
+  subtitle: 'Software Engineering • Full-Stack Development',
   motto: 'Finish What You Start.',
   availability: 'Seeking SE Internships (Frontend • Backend • DevOps • QA • BA)',
   location: 'Sri Lanka',
@@ -15,7 +15,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/INKARAN001',
   linkedinUrl: 'https://www.linkedin.com/in/inkaran-kanagalingam',
   avatarUrl: '/profile.jpg',
-  bio: 'Third-year Computer Science undergraduate focused on practical Software Engineering across Frontend, Backend, DevOps, QA, and Business Analysis. Experienced in building full-stack web platforms with React, Tailwind CSS, Java, Spring Boot, MySQL, and MongoDB—while actively building skills toward Data Engineering.',
+  bio: 'Third-year Computer Science undergraduate focused on practical Software Engineering across Frontend, Backend, DevOps, QA, and Business Analysis. Experienced in building full-stack web platforms with React, Tailwind CSS, Java, Spring Boot, MySQL, and MongoDB.',
 };
 
 export const HIGHLIGHTS = [
@@ -35,19 +35,54 @@ export const HIGHLIGHTS = [
     detail: 'Java 17, Tailwind CSS, MySQL, MongoDB',
   },
   {
-    label: 'Building Toward',
-    value: 'Data Engineering',
-    detail: 'SQL, Data Modeling, Python & Pipelines',
+    label: 'Testing & Delivery',
+    value: 'CI/CD',
+    detail: 'xUnit, Selenium, JMeter & GitHub Actions',
   },
 ];
 
 export const PROJECTS = [
+  {
+    id: 'a1-academy',
+    title: 'A1 Academy — Online Learning & Tutoring Platform',
+    category: 'Full-Stack Web',
+    featured: true,
+    year: '2026',
+    role: 'Team project',
+    tagline: 'Online learning platform with role-based access, Kafka events, and a full test and CI/CD pipeline deploying to Azure.',
+    summary:
+      'An online learning and tutoring platform for sharing course content, scheduling classes and keeping students engaged through gamification. Admin, Student and Teacher roles are enforced on the server, with teacher approval, account states and email OTP sign-up. Built by our team over four Agile sprints.',
+    repoUrl: 'https://github.com/IT24101853-AkashD/A1-Academy',
+    language: 'C# / React',
+    techStack: [
+      'React',
+      'Vite',
+      'ASP.NET Core 10 Web API',
+      'PostgreSQL',
+      'Apache Kafka',
+      'Docker Compose',
+      'xUnit',
+      'Selenium',
+      'JMeter',
+      'GitHub Actions',
+      'Azure',
+    ],
+    metrics: ['4 Agile sprints', 'CI/CD to Azure', '0% errors at 200 users'],
+    highlights: [
+      'Worked across four Agile sprints in rotating roles: QA, Developer, Business Analyst and DevOps.',
+      'Wrote the xUnit tests for the ASP.NET Core API and Selenium end-to-end tests for the main user flows.',
+      'Ran JMeter load tests at 50, 100 and 200 concurrent users with a 0% error rate.',
+      'Owned code quality and the automated test pipeline in GitHub Actions, with CI/CD deploying to Azure.',
+    ],
+  },
   {
     id: 'gift-mart',
     title: 'Gift Mart — Full-Stack E-Commerce Platform',
     category: 'Full-Stack Web',
     featured: true,
     year: '2026',
+    role: 'Team project',
+    highlightsTitle: 'What we built',
     tagline: 'End-to-end online gift shopping platform with Stripe payments, Google Maps tracking, JWT auth, and PDF invoicing.',
     summary:
       'A decoupled full-stack e-commerce web application built for seamless browsing, cart & wishlist management, transparent checkout pricing, live delivery tracking, and complete admin inventory & order control.',
@@ -79,6 +114,8 @@ export const PROJECTS = [
     category: 'Full-Stack Web',
     featured: true,
     year: '2026',
+    role: 'Team project',
+    highlightsTitle: 'What we built',
     tagline: 'Multi-role venue & catering reservation platform built with Spring Boot, JPA/Hibernate, Thymeleaf, and MySQL.',
     summary:
       'A comprehensive hall management system covering customer multi-stage reservations, manager hall & catering inventory controls, and administrator approval, feedback moderation, and monitoring workflows.',
@@ -119,8 +156,8 @@ export const TARGET_ROLES = [
     detail: 'Git/GitHub workflows, Render/Vercel deployment configs, SDLC testing, and Spring Boot Test.',
   },
   {
-    title: 'Business Analysis & Data Eng',
-    detail: 'OOAD requirements modeling, SQL/NoSQL schema design, Python, and building toward ETL pipelines.',
+    title: 'Business Analysis',
+    detail: 'OOAD requirements modeling, workflow and process design, SQL/NoSQL schema design, and technical documentation.',
   },
 ];
 
@@ -151,19 +188,21 @@ export const SKILL_GROUPS = [
       'RESTful API Design',
       'Maven',
       'Gmail SMTP & Stripe SDK',
+      'ASP.NET Core Web API',
     ],
   },
   {
-    title: 'Databases & Data Engineering Path',
+    title: 'Databases & Data',
     accent: 'violet',
     skills: [
       'MySQL 8.0',
       'MongoDB',
+      'PostgreSQL',
+      'Apache Kafka',
       'Relational Data Modeling',
       'SQL Querying & Transactions',
       'Python',
       'Probability & Statistics',
-      'Data Pipelines (Learning)',
       'Graphical Visualization',
     ],
   },
@@ -174,6 +213,8 @@ export const SKILL_GROUPS = [
       'Git & GitHub',
       'Render & Vercel Deployment',
       'Spring Boot Test',
+      'xUnit, Selenium & JMeter',
+      'Docker & GitHub Actions CI/CD',
       'SDLC & Agile Methodologies',
       'OOAD & System Modeling',
       'Software Process Modelling',
@@ -189,7 +230,7 @@ export const JOURNEY = [
     role: 'BSc (Hons) in Computer Science',
     organization: 'SLIIT — Faculty of Computing',
     description:
-      'Studying Advanced Software Engineering, Intelligent Systems, Graphical Visualization, Case Study Project, and Professional Skills—preparing for a Semester 2 Software Engineering internship while building toward Data Engineering.',
+      'Studying Advanced Software Engineering, Intelligent Systems, Graphical Visualization, Case Study Project, and Professional Skills—preparing for a Semester 2 Software Engineering internship.',
     tags: ['Advanced SE', 'Data & Visualization', 'Internship Ready'],
   },
   {

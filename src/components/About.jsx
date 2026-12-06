@@ -13,9 +13,9 @@ const PILLARS = [
       'SDLC and Agile practice, OOAD modelling, role-based access workflows, testing, and deploying to Render and Vercel.',
   },
   {
-    title: 'Growing into data engineering',
+    title: 'Testing and quality',
     description:
-      'Relational and NoSQL data modelling, SQL, Python and statistics, building toward reliable data pipelines.',
+      'xUnit and Selenium tests, JMeter load testing, and automated test and deployment pipelines in GitHub Actions.',
   },
 ];
 
@@ -64,8 +64,7 @@ export default function About() {
           </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-lichen">
             I&apos;m in my third year of the BSc (Hons) in Computer Science at SLIIT. I&apos;m looking for a software
-            engineering internship in frontend, backend, DevOps, QA or business analysis, and I spend my spare time
-            learning data engineering.
+            engineering internship in frontend, backend, DevOps, QA or business analysis.
           </p>
 
           <ul className="mt-14 divide-y divide-moss-line border-y border-moss-line">
