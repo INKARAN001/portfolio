@@ -1,17 +1,20 @@
 import { useState } from 'react';
-import { ArrowUpRight, Compass, FolderGit2, Github, Info } from 'lucide-react';
-import { PROJECTS, TARGET_ROLES } from '../data/portfolioData';
+import { ArrowUpRight, FolderGit2, Github, Info } from 'lucide-react';
+import { PROJECTS } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   return (
-    <section id="projects" className="border-t border-indigo-200/60 py-20 dark:border-indigo-400/15">
+    <section
+      id="what-i-did"
+      className="border-t border-indigo-200/60 py-20 dark:border-indigo-400/15"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            02 / Selected Work
+            04 / What I Did
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Full-Stack Software Engineering Projects
@@ -95,31 +98,6 @@ export default function Projects() {
               </div>
             </article>
           ))}
-        </div>
-
-        <div className="mt-10 rounded-2xl border border-indigo-200/60 bg-white p-6 dark:border-indigo-400/15 dark:bg-[#0f1229]/60 sm:p-7">
-          <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            <Compass className="h-4 w-4" />
-            Internship Roles &amp; Growth Direction
-          </div>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            Actively seeking a Software Engineering internship while building practical foundations for Data Engineering:
-          </p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TARGET_ROLES.map((role) => (
-              <div
-                key={role.title}
-                className="rounded-xl border border-slate-200 bg-indigo-50/40 p-4 dark:border-indigo-400/15 dark:bg-[#08091a]/70"
-              >
-                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
-                  {role.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  {role.detail}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

@@ -1,4 +1,5 @@
-import { SKILL_GROUPS } from '../data/portfolioData';
+import { Compass } from 'lucide-react';
+import { SKILL_GROUPS, TARGET_ROLES } from '../data/portfolioData';
 
 const ACCENT_CLASSES = {
   cyan: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
@@ -9,22 +10,47 @@ const ACCENT_CLASSES = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-t border-indigo-200/60 py-20 dark:border-indigo-400/15">
+    <section
+      id="what-i-can-do"
+      className="border-t border-indigo-200/60 py-20 dark:border-indigo-400/15"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            03 / Technical Arsenal
+            03 / What I Can Do
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Tools, Languages &amp; Frameworks
+            Capabilities, Roles &amp; Technical Stack
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-            Technologies and practices applied across full-stack software engineering, DevOps/QA/BA workflows, and
-            data engineering foundations.
+            Roles I&apos;m ready to contribute to during a Software Engineering internship, along with the tools and
+            frameworks I work with—and the Data Engineering skills I&apos;m actively building.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 rounded-2xl border border-indigo-200/60 bg-white p-6 dark:border-indigo-400/15 dark:bg-[#0f1229]/60 sm:p-7">
+          <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
+            <Compass className="h-4 w-4" />
+            Internship Roles &amp; Growth Direction
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TARGET_ROLES.map((role) => (
+              <div
+                key={role.title}
+                className="rounded-xl border border-slate-200 bg-indigo-50/40 p-4 dark:border-indigo-400/15 dark:bg-[#08091a]/70"
+              >
+                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                  {role.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {role.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {SKILL_GROUPS.map((group) => (
             <div
               key={group.title}
