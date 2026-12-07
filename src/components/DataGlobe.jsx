@@ -40,7 +40,7 @@ export default function DataGlobe({ className = '' }) {
         sz: (Math.random() - 0.5) * 6,
         ox: 0,
         oy: 0,
-        accent: Math.random() < 0.07,
+        accent: Math.random() < 0.12,
       };
     });
 
@@ -114,8 +114,8 @@ export default function DataGlobe({ className = '' }) {
         const size = (p.accent ? 2.6 : 1.7) * persp;
 
         ctx.fillStyle = p.accent
-          ? `rgba(244, 180, 58, ${alpha})`
-          : `rgba(238, 231, 215, ${alpha * 0.85})`;
+          ? `rgba(217, 255, 54, ${alpha})`
+          : `rgba(214, 210, 203, ${alpha * 0.85})`;
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
 

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0a1712;
-  --color-moss: #12261e;
-  --color-moss-line: #21392f;
-  --color-turmeric: #f4b43a;
-  --color-laterite: #e2643a;
-  --color-bone: #eee7d7;
-  --color-lichen: #93a89a;
+  --color-night: #080808;
+  --color-moss: #131313;
+  --color-moss-line: #2a2a2a;
+  --color-turmeric: #d9ff36;
+  --color-laterite: #ecff8a;
+  --color-bone: #d6d2cb;
+  --color-lichen: #8c8984;
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
 }
