@@ -12,7 +12,7 @@ export default function Projects() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <h2 className="display text-6xl text-bone sm:text-8xl">Selected work</h2>
           <p className="max-w-sm text-lg leading-relaxed text-lichen">
-            Full-stack systems I built as part of a team. Open one to see how it works.
+            Full-stack systems I built as part of a team. Open one to see more screenshots.
           </p>
         </div>
       </div>
@@ -27,25 +27,38 @@ export default function Projects() {
                 onClick={() => setSelected(project)}
                 className="fill-row group block w-full text-left text-bone"
               >
-                <div className="mx-auto grid max-w-7xl items-center gap-4 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:py-14">
-                  <div className="lg:col-span-6">
+                <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-14">
+                  <div className="lg:col-span-5">
                     <span className="text-[15px] text-lichen transition-colors group-hover:text-night/70 group-focus-visible:text-night/70">
                       {kind} &middot; {project.year}
                       {project.role && <> &middot; {project.role}</>}
                     </span>
                     <h3 className="display mt-2 text-5xl sm:text-7xl">{name}</h3>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <p className="text-lg leading-relaxed">{project.tagline}</p>
+                    <p className="mt-5 text-lg leading-relaxed">{project.tagline}</p>
                     <p className="mt-4 text-[15px] text-lichen transition-colors group-hover:text-night/70 group-focus-visible:text-night/70">
                       {project.techStack.slice(0, 5).join(', ')}
                     </p>
-                  </div>
-                  <div className="hidden justify-end lg:col-span-1 lg:flex">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-current transition-transform duration-500 group-hover:rotate-90">
-                      <Plus className="h-6 w-6" />
+                    <span className="mt-6 inline-flex items-center gap-3 font-semibold">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-current transition-transform duration-500 group-hover:rotate-90">
+                        <Plus className="h-5 w-5" />
+                      </span>
+                      See screenshots and details
                     </span>
                   </div>
+                  {project.gallery?.[0] && (
+                    <div className="lg:col-span-7">
+                      <div className="overflow-hidden rounded-2xl border border-moss-line bg-moss shadow-2xl shadow-black/40 transition-colors group-hover:border-night/20">
+                        <img
+                          src={project.gallery[0].src}
+                          alt={`${name}: ${project.gallery[0].caption}`}
+                          width="1600"
+                          height="1000"
+                          loading="lazy"
+                          className="block aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </button>
             </li>
@@ -53,7 +66,7 @@ export default function Projects() {
         })}
       </ul>
 
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectModal key={selected?.id ?? 'none'} project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

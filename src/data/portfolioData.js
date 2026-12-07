@@ -44,6 +44,12 @@ export const HIGHLIGHTS = [
 export const PROJECTS = [
   {
     id: 'a1-academy',
+    gallery: [
+      { src: '/projects/a1-academy/admin-dashboard.webp', caption: 'Admin dashboard' },
+      { src: '/projects/a1-academy/home.webp', caption: 'Home page' },
+      { src: '/projects/a1-academy/grade-report.webp', caption: 'Teacher grade report' },
+      { src: '/projects/a1-academy/browse-classes.webp', caption: 'Students browsing and enrolling in classes' },
+    ],
     title: 'A1 Academy — Online Learning & Tutoring Platform',
     category: 'Full-Stack Web',
     featured: true,
@@ -77,6 +83,13 @@ export const PROJECTS = [
   },
   {
     id: 'gift-mart',
+    gallery: [
+      { src: '/projects/gift-mart/shop.webp', caption: 'Shop with filters' },
+      { src: '/projects/gift-mart/product.webp', caption: 'Product page with reviews' },
+      { src: '/projects/gift-mart/admin-dashboard.webp', caption: 'Admin dashboard' },
+      { src: '/projects/gift-mart/dark-mode.webp', caption: 'Dark mode' },
+      { src: '/projects/gift-mart/mobile.webp', caption: 'Mobile views' },
+    ],
     title: 'Gift Mart — Full-Stack E-Commerce Platform',
     category: 'Full-Stack Web',
     featured: true,
@@ -110,6 +123,12 @@ export const PROJECTS = [
   },
   {
     id: 'nadchathra-mahal',
+    gallery: [
+      { src: '/projects/nadchathra-mahal/home.webp', caption: 'Home page' },
+      { src: '/projects/nadchathra-mahal/venues.webp', caption: 'Venues' },
+      { src: '/projects/nadchathra-mahal/booking.webp', caption: 'Booking: choose a hall and date' },
+      { src: '/projects/nadchathra-mahal/admin-bookings.webp', caption: 'Admin bookings dashboard' },
+    ],
     title: 'Nadchathra Mahal — Hall Booking System',
     category: 'Full-Stack Web',
     featured: true,

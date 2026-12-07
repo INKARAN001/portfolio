@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null);
+  const [shot, setShot] = useState(0);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -31,7 +32,7 @@ export default function ProjectModal({ project, onClose }) {
       aria-labelledby="project-title"
     >
       <div
-        className="panel-in h-full w-full max-w-2xl overflow-y-auto bg-moss px-6 py-8 sm:px-12 sm:py-12"
+        className="panel-in h-full w-full max-w-3xl overflow-y-auto bg-moss px-6 py-8 sm:px-12 sm:py-12"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-6">
@@ -62,6 +63,44 @@ export default function ProjectModal({ project, onClose }) {
             </span>
           ))}
         </div>
+
+        {project.gallery?.length > 0 && (
+          <figure className="mt-10">
+            <a
+              href={project.gallery[shot].src}
+              target="_blank"
+              rel="noreferrer"
+              className="block overflow-hidden rounded-2xl border border-moss-line bg-night"
+              aria-label={`Open full-size screenshot: ${project.gallery[shot].caption}`}
+            >
+              <img
+                key={project.gallery[shot].src}
+                src={project.gallery[shot].src}
+                alt={`${name}: ${project.gallery[shot].caption}`}
+                width="1600"
+                height="1000"
+                className="block aspect-[16/10] w-full object-cover object-top"
+              />
+            </a>
+            <figcaption className="mt-3 text-[15px] text-lichen">{project.gallery[shot].caption}</figcaption>
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-5">
+              {project.gallery.map((g, i) => (
+                <button
+                  key={g.src}
+                  type="button"
+                  onClick={() => setShot(i)}
+                  aria-label={`Show screenshot: ${g.caption}`}
+                  aria-pressed={i === shot}
+                  className={`overflow-hidden rounded-lg border-2 transition-colors ${
+                    i === shot ? 'border-turmeric' : 'border-transparent opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img src={g.src} alt="" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+                </button>
+              ))}
+            </div>
+          </figure>
+        )}
 
         <h4 className="mt-12 text-xl font-semibold text-turmeric">{project.highlightsTitle ?? 'What I did'}</h4>
         <ul className="mt-4 space-y-4">
