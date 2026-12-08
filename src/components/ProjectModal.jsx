@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, Play, X } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null);
@@ -22,6 +22,11 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
   const [name, kind] = project.title.split(' — ');
+  const media = [
+    ...(project.tour ? [{ type: 'video', src: project.tour.src, thumb: project.tour.poster, caption: 'Screen tour of the app' }] : []),
+    ...(project.gallery ?? []).map((g) => ({ ...g, type: 'image', thumb: g.src })),
+  ];
+  const current = media[shot];
 
   return (
     <div
@@ -64,42 +69,76 @@ export default function ProjectModal({ project, onClose }) {
           ))}
         </div>
 
-        {project.gallery?.length > 0 && (
+        {current && (
           <figure className="mt-10">
-            <a
-              href={project.gallery[shot].src}
-              target="_blank"
-              rel="noreferrer"
-              className="block overflow-hidden rounded-2xl border border-moss-line bg-night"
-              aria-label={`Open full-size screenshot: ${project.gallery[shot].caption}`}
-            >
-              <img
-                key={project.gallery[shot].src}
-                src={project.gallery[shot].src}
-                alt={`${name}: ${project.gallery[shot].caption}`}
-                width="1600"
-                height="1000"
-                className="block aspect-[16/10] w-full object-cover object-top"
-              />
-            </a>
-            <figcaption className="mt-3 text-[15px] text-lichen">{project.gallery[shot].caption}</figcaption>
-            <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-5">
-              {project.gallery.map((g, i) => (
+            {current.type === 'video' ? (
+              <div className="overflow-hidden rounded-2xl border border-moss-line bg-night">
+                <video
+                  key={current.src}
+                  src={current.src}
+                  poster={current.thumb}
+                  autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  className="block aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+            ) : (
+              <a
+                href={current.src}
+                target="_blank"
+                rel="noreferrer"
+                className="block overflow-hidden rounded-2xl border border-moss-line bg-night"
+                aria-label={`Open full-size screenshot: ${current.caption}`}
+              >
+                <img
+                  key={current.src}
+                  src={current.src}
+                  alt={`${name}: ${current.caption}`}
+                  width="1600"
+                  height="1000"
+                  className="block aspect-[16/10] w-full object-cover object-top"
+                />
+              </a>
+            )}
+            <figcaption className="mt-3 text-[15px] text-lichen">{current.caption}</figcaption>
+            <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
+              {media.map((m, i) => (
                 <button
-                  key={g.src}
+                  key={m.src}
                   type="button"
                   onClick={() => setShot(i)}
-                  aria-label={`Show screenshot: ${g.caption}`}
+                  aria-label={m.type === 'video' ? 'Play the screen tour' : `Show screenshot: ${m.caption}`}
                   aria-pressed={i === shot}
-                  className={`overflow-hidden rounded-lg border-2 transition-colors ${
+                  className={`relative overflow-hidden rounded-lg border-2 transition-colors ${
                     i === shot ? 'border-turmeric' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img src={g.src} alt="" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+                  <img src={m.thumb} alt="" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+                  {m.type === 'video' && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-night/40">
+                      <Play className="h-5 w-5 fill-turmeric text-turmeric" />
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
           </figure>
+        )}
+
+        {project.myPart && (
+          <>
+            <h4 className="mt-12 text-xl font-semibold text-turmeric">What I did</h4>
+            <ul className="mt-4 space-y-4">
+              {project.myPart.map((point) => (
+                <li key={point} className="border-l-2 border-turmeric pl-4 leading-relaxed text-bone">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
         <h4 className="mt-12 text-xl font-semibold text-turmeric">{project.highlightsTitle ?? 'What I did'}</h4>

@@ -1,4 +1,5 @@
-import { SKILL_GROUPS, TARGET_ROLES } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import { CERTIFICATIONS, SKILL_GROUPS, TARGET_ROLES } from '../data/portfolioData';
 import ProximityText from './ProximityText';
 
 export default function Skills() {
@@ -32,6 +33,36 @@ export default function Skills() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div id="certifications" className="mt-24">
+          <h3 className="text-3xl font-bold tracking-tight text-bone">Certifications</h3>
+          <ul className="mt-8 border-t border-moss-line">
+            {CERTIFICATIONS.map((cert) => (
+              <li
+                key={cert.name}
+                className="grid items-baseline gap-1 border-b border-moss-line py-5 sm:grid-cols-[1fr_auto] sm:gap-8"
+              >
+                <div>
+                  <p className="text-xl font-semibold text-bone">{cert.name}</p>
+                  <p className="mt-1 text-[15px] text-lichen">{cert.issuer}</p>
+                </div>
+                <div className="flex items-center gap-5 text-[15px]">
+                  <span className="text-lichen">{cert.date}</span>
+                  {cert.url && (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-turmeric hover:text-laterite"
+                    >
+                      Verify <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

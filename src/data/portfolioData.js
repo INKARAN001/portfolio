@@ -44,6 +44,7 @@ export const HIGHLIGHTS = [
 export const PROJECTS = [
   {
     id: 'a1-academy',
+    tour: { src: '/projects/a1-academy/tour.mp4', poster: '/projects/a1-academy/tour-poster.webp' },
     gallery: [
       { src: '/projects/a1-academy/admin-dashboard.webp', caption: 'Admin dashboard' },
       { src: '/projects/a1-academy/home.webp', caption: 'Home page' },
@@ -76,13 +77,16 @@ export const PROJECTS = [
     metrics: ['4 Agile sprints', 'CI/CD to Azure', '0% errors at 200 users'],
     highlights: [
       'Worked across four Agile sprints in rotating roles: QA, Developer, Business Analyst and DevOps.',
-      'Wrote the xUnit tests for the ASP.NET Core API and Selenium end-to-end tests for the main user flows.',
+      'Wrote xUnit unit and integration tests for the ASP.NET Core API and Selenium end-to-end tests, and made CI block any build where tests fail.',
+      'Cleared the SonarCloud quality gate by fixing more than 57 reliability and security findings, and removed secrets that had been committed to the repo.',
+      'Connected the services to Kafka locally and to Azure Event Hubs in the cloud, and added health checks so deploys wait until the app is ready.',
+      'Built features across the app: the teacher submissions panel, Excel report exports, live admin dashboard stats and a responsive mobile layout.',
       'Ran JMeter load tests at 50, 100 and 200 concurrent users with a 0% error rate.',
-      'Owned code quality and the automated test pipeline in GitHub Actions, with CI/CD deploying to Azure.',
     ],
   },
   {
     id: 'gift-mart',
+    tour: { src: '/projects/gift-mart/tour.mp4', poster: '/projects/gift-mart/tour-poster.webp' },
     gallery: [
       { src: '/projects/gift-mart/shop.webp', caption: 'Shop with filters' },
       { src: '/projects/gift-mart/product.webp', caption: 'Product page with reviews' },
@@ -96,6 +100,12 @@ export const PROJECTS = [
     year: '2026',
     role: 'Team project',
     highlightsTitle: 'What we built',
+    myPart: [
+      'Built the React storefront pages: home page and category carousel, product details, cart with guest-cart support, wishlist, gift reminders and profile.',
+      'Built the admin panel with inventory management, backed by Spring Boot admin, product and user APIs.',
+      'Wrote the Spring Boot and MongoDB endpoints for sign-in, cart and wishlist, and the product seeding.',
+      'Added dark mode and a mobile menu, fixed the broken UI and cleaned up the repository.',
+    ],
     tagline: 'End-to-end online gift shopping platform with Stripe payments, Google Maps tracking, JWT auth, and PDF invoicing.',
     summary:
       'A decoupled full-stack e-commerce web application built for seamless browsing, cart & wishlist management, transparent checkout pricing, live delivery tracking, and complete admin inventory & order control.',
@@ -123,6 +133,7 @@ export const PROJECTS = [
   },
   {
     id: 'nadchathra-mahal',
+    tour: { src: '/projects/nadchathra-mahal/tour.mp4', poster: '/projects/nadchathra-mahal/tour-poster.webp' },
     gallery: [
       { src: '/projects/nadchathra-mahal/home.webp', caption: 'Home page' },
       { src: '/projects/nadchathra-mahal/venues.webp', caption: 'Venues' },
@@ -135,6 +146,12 @@ export const PROJECTS = [
     year: '2026',
     role: 'Team project',
     highlightsTitle: 'What we built',
+    myPart: [
+      'Built the payment module: card payment pages, payment transactions and the customer requirements form.',
+      'Built admin messaging (send, view and edit messages to customers) plus the admin dashboard, users and feedback pages.',
+      'Built the public pages with Thymeleaf: home, halls, catering menu, events and contact.',
+      'Fixed broken booking workflows, modernised the UI and removed outdated SQL scripts.',
+    ],
     tagline: 'Multi-role venue & catering reservation platform built with Spring Boot, JPA/Hibernate, Thymeleaf, and MySQL.',
     summary:
       'A comprehensive hall management system covering customer multi-stage reservations, manager hall & catering inventory controls, and administrator approval, feedback moderation, and monitoring workflows.',
@@ -396,5 +413,24 @@ export const ACADEMIC_CURRICULUM = [
         ],
       },
     ],
+  },
+];
+
+// Add a `url` to any certificate to show a "Verify" link.
+export const CERTIFICATIONS = [
+  {
+    name: 'Agent Control & Management: Foundations',
+    issuer: 'WSO2',
+    date: 'Oct 2026',
+  },
+  {
+    name: 'Reliable Google Cloud Infrastructure: Design and Process',
+    issuer: 'Google Cloud, via Coursera',
+    date: 'Oct 2026',
+  },
+  {
+    name: 'Google Cloud Fundamentals: Core Infrastructure',
+    issuer: 'Google Cloud, via Coursera',
+    date: 'Oct 2026',
   },
 ];
