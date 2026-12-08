@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StackBand from './components/StackBand';
@@ -10,6 +13,17 @@ import Footer from './components/Footer';
 import { ProximityController } from './components/ProximityText';
 
 export default function App() {
+  // Smooth, weighted scrolling (skipped for people who prefer reduced motion)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -72 }, autoRaf: true });
+    window.__lenis = lenis;
+    return () => {
+      lenis.destroy();
+      window.__lenis = undefined;
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-night text-bone">
       <a

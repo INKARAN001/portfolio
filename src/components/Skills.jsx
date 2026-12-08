@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
-import { CERTIFICATIONS, SKILL_GROUPS, TARGET_ROLES } from '../data/portfolioData';
+import { CERTIFICATIONS, TARGET_ROLES } from '../data/portfolioData';
+import SkillKeyboard from './SkillKeyboard';
 import ProximityText from './ProximityText';
 
 export default function Skills() {
@@ -20,19 +21,8 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="mt-20 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {SKILL_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h3 className="border-b border-turmeric pb-3 text-lg font-semibold text-turmeric">{group.title}</h3>
-              <ul className="mt-4 space-y-2">
-                {group.skills.map((skill) => (
-                  <li key={skill} className="text-bone">
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mt-24">
+          <SkillKeyboard />
         </div>
 
         <div id="certifications" className="mt-24">

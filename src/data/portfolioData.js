@@ -434,3 +434,42 @@ export const CERTIFICATIONS = [
     date: 'Oct 2026',
   },
 ];
+
+// The 3D skill keyboard. `key` is the real keyboard key that presses each keycap.
+export const KEYBOARD_ROWS = [
+  [
+    { key: '1', label: 'HTML & CSS', name: 'HTML & CSS', detail: 'Hand-built layouts and responsive styling across all three projects.' },
+    { key: '2', label: 'JavaScript', name: 'JavaScript', detail: 'Interactive pages and booking logic, from plain JavaScript in Nadchathra Mahal to full React apps.' },
+    { key: '3', label: 'React', name: 'React', detail: 'Built the Gift Mart storefront and parts of the A1 Academy front end, like the teacher submissions panel.' },
+    { key: '4', label: 'Vite', name: 'Vite', detail: 'Build tool for the React apps, including this portfolio.' },
+    { key: '5', label: 'Tailwind', name: 'Tailwind CSS', detail: 'Styled Gift Mart and this portfolio.' },
+    { key: '6', label: 'Thymeleaf', name: 'Thymeleaf', detail: 'Server-rendered pages for Nadchathra Mahal: home, halls, catering, events and contact.' },
+  ],
+  [
+    { key: 'q', label: 'Java', name: 'Java', detail: 'Main backend language for Gift Mart and Nadchathra Mahal.' },
+    { key: 'w', label: 'Spring Boot', name: 'Spring Boot', detail: 'REST APIs for Gift Mart and the whole Nadchathra Mahal booking system.' },
+    { key: 'e', label: 'Spring Sec', name: 'Spring Security', detail: 'Role-based access for the user, manager and admin roles in Nadchathra Mahal.' },
+    { key: 'r', label: 'C#', name: 'C#', detail: 'Backend language for A1 Academy.' },
+    { key: 't', label: 'ASP.NET', name: 'ASP.NET Core', detail: "A1 Academy's Web API, with health checks and Swagger docs." },
+    { key: 'y', label: 'Python', name: 'Python', detail: 'Coursework and scripting.' },
+  ],
+  [
+    { key: 'a', label: 'MySQL', name: 'MySQL', detail: 'Relational database behind Nadchathra Mahal.' },
+    { key: 's', label: 'Postgres', name: 'PostgreSQL', detail: "A1 Academy's database." },
+    { key: 'd', label: 'MongoDB', name: 'MongoDB', detail: 'Product, cart and user data for Gift Mart.' },
+    { key: 'f', label: 'JPA', name: 'JPA / Hibernate', detail: 'Data access layer in Nadchathra Mahal.' },
+    { key: 'g', label: 'Kafka', name: 'Apache Kafka', detail: 'Event messaging in A1 Academy, with Azure Event Hubs in the cloud.' },
+    { key: 'h', label: 'REST', name: 'REST APIs', detail: 'Built REST endpoints for sign-in, cart, wishlist and admin features.' },
+  ],
+  [
+    { key: 'z', label: 'Docker', name: 'Docker', detail: "Docker Compose to run A1 Academy's services locally." },
+    { key: 'x', label: 'Actions', name: 'GitHub Actions', detail: 'CI/CD for A1 Academy, blocking any build where tests fail.' },
+    { key: 'c', label: 'Azure', name: 'Microsoft Azure', detail: "Hosted A1 Academy's services and front end." },
+    { key: 'v', label: 'xUnit', name: 'xUnit', detail: "Unit and integration tests for A1 Academy's API." },
+    { key: 'b', label: 'Selenium', name: 'Selenium', detail: "End-to-end tests for A1 Academy's main user flows." },
+    { key: 'n', label: 'JMeter', name: 'JMeter', detail: 'Load tests at 50, 100 and 200 concurrent users with 0% errors.' },
+  ],
+  [
+    { key: ' ', label: 'Git & GitHub', name: 'Git & GitHub', detail: 'Version control every day: top committer on all three team projects.', wide: true },
+  ],
+];

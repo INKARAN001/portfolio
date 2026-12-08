@@ -12,10 +12,12 @@ export default function ProjectModal({ project, onClose }) {
     };
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     window.addEventListener('keydown', onKey);
     closeRef.current?.focus();
     return () => {
       document.body.style.overflow = previous;
+      window.__lenis?.start();
       window.removeEventListener('keydown', onKey);
     };
   }, [project, onClose]);
@@ -37,6 +39,7 @@ export default function ProjectModal({ project, onClose }) {
       aria-labelledby="project-title"
     >
       <div
+        data-lenis-prevent
         className="panel-in h-full w-full max-w-3xl overflow-y-auto bg-moss px-6 py-8 sm:px-12 sm:py-12"
         onClick={(e) => e.stopPropagation()}
       >
