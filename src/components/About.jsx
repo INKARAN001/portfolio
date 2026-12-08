@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { HIGHLIGHTS, PROFILE } from '../data/portfolioData';
+import ProximityText from './ProximityText';
 
 const PILLARS = [
   {
@@ -57,7 +58,7 @@ export default function About() {
     <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <h2 className="display text-6xl text-bone sm:text-8xl">About me</h2>
+          <h2 className="display text-6xl text-bone sm:text-8xl"><ProximityText text="About me" /></h2>
           <p className="mt-10 max-w-2xl text-2xl leading-snug text-bone sm:text-3xl">
             I turn real business requirements into full-stack applications that work end to end, from the database
             schema to the last button on the screen.

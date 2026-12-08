@@ -63,7 +63,7 @@ export default function Hero() {
 
         <h1 className="hero-name display rise pointer-events-none relative z-10 order-2 -mt-[0.18em] overflow-hidden text-bone lg:order-none lg:mt-auto">
           {letters.map((ch, i) => (
-            <span key={i} aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>
+            <span key={i} aria-hidden="true" className="prox" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>
               {ch}
             </span>
           ))}

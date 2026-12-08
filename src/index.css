@@ -148,3 +148,20 @@
     animation: none;
   }
 }
+
+/* Letters near the cursor glow lime and lift slightly */
+.prox {
+  --p: 0;
+  display: inline-block;
+  color: color-mix(in oklab, var(--color-turmeric) calc(var(--p) * 100%), currentColor);
+  translate: 0 calc(var(--p) * -0.06em);
+  text-shadow: 0 0 calc(var(--p) * 28px) rgb(217 255 54 / calc(var(--p) * 0.45));
+  transition: color 0.2s ease, translate 0.25s ease, text-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prox {
+    translate: none;
+    transition: none;
+  }
+}

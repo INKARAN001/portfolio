@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import ProximityText from './ProximityText';
 
 function CopyButton({ text, label }) {
   const [copied, setCopied] = useState(false);
@@ -45,7 +46,7 @@ export default function Contact() {
   return (
     <section id="contact" className="border-t border-moss-line py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="display text-[17vw] text-bone lg:text-[12rem]">Let&apos;s work together</h2>
+        <h2 className="display text-[17vw] text-bone lg:text-[12rem]"><ProximityText text="Let’s work together" /></h2>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">

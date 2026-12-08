@@ -1,10 +1,11 @@
 import { SKILL_GROUPS, TARGET_ROLES } from '../data/portfolioData';
+import ProximityText from './ProximityText';
 
 export default function Skills() {
   return (
     <section id="what-i-can-do" className="bg-moss py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 className="display text-6xl text-bone sm:text-8xl">What I can do</h2>
+        <h2 className="display text-6xl text-bone sm:text-8xl"><ProximityText text="What I can do" /></h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-lichen">
           The roles I&apos;m ready to take on as an intern, and the tools I use to do them.
         </p>

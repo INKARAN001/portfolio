@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ACADEMIC_CURRICULUM, JOURNEY } from '../data/portfolioData';
+import ProximityText from './ProximityText';
 
 const stripCodes = (text) => text.replace(/\s*\((IT|SE)\d{4}(\/(IT|SE)\d{4})*\)/g, '');
 
@@ -10,7 +11,7 @@ export default function Journey() {
 
   return (
     <section id="journey" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <h2 className="display text-6xl text-bone sm:text-8xl">My journey</h2>
+      <h2 className="display text-6xl text-bone sm:text-8xl"><ProximityText text="My journey" /></h2>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-lichen">
         From first programs in year one to enterprise software engineering in year three, at SLIIT&apos;s Faculty of
         Computing.

@@ -7,6 +7,7 @@ import Skills from './components/Skills';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { ProximityController } from './components/ProximityText';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       >
         Skip to content
       </a>
+      <ProximityController />
       <Navbar />
       <main>
         <Hero />

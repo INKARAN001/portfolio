@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
+import ProximityText from './ProximityText';
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
@@ -10,7 +11,7 @@ export default function Projects() {
     <section id="what-i-did" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 className="display text-6xl text-bone sm:text-8xl">Selected work</h2>
+          <h2 className="display text-6xl text-bone sm:text-8xl"><ProximityText text="Selected work" /></h2>
           <p className="max-w-sm text-lg leading-relaxed text-lichen">
             Full-stack systems I built as part of a team. Open one to see more screenshots.
           </p>
