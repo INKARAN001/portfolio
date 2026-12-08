@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 // Interactive 3D particle globe drawn on a 2D canvas (no 3D library needed).
 // Points sit on a Fibonacci sphere, assemble from a scattered state on load,
 // rotate slowly, tilt toward the pointer and get pushed away where it touches.
-export default function DataGlobe({ className = '' }) {
+export default function DataGlobe({ className = '', broken = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -59,7 +59,11 @@ export default function DataGlobe({ className = '' }) {
 
     const draw = () => {
       frame += 1;
-      const assemble = reduceMotion ? 1 : ease((frame - 10) / 110);
+      const assemble = broken
+        ? 0.2 + 0.07 * Math.sin(frame * 0.015)
+        : reduceMotion
+          ? 1
+          : ease((frame - 10) / 110);
       const spin = reduceMotion ? 0.6 : frame * 0.0022;
 
       tilt.x += (pointer.ty * 0.5 - tilt.x) * 0.04;
@@ -169,7 +173,7 @@ export default function DataGlobe({ className = '' }) {
       canvas.removeEventListener('pointerleave', onLeave);
       canvas.removeEventListener('pointerdown', onDown);
     };
-  }, []);
+  }, [broken]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -42,6 +42,15 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-palette'))}
+            className="flex items-center gap-2 rounded-full border border-moss-line px-3 py-1.5 text-[13px] text-lichen transition-colors hover:border-turmeric hover:text-bone"
+            aria-label="Open quick menu (Ctrl + K)"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <kbd className="font-sans">Ctrl K</kbd>
+          </button>
           <a
             href="#contact"
             className="rounded-full bg-turmeric px-5 py-2 text-[15px] font-semibold text-night transition-colors hover:bg-laterite"

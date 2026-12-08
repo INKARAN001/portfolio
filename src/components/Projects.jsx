@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
@@ -18,6 +18,15 @@ function playTour(row, play) {
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    const onOpen = (e) => {
+      const p = PROJECTS.find((x) => x.id === e.detail);
+      if (p) setTimeout(() => setSelected(p), 650);
+    };
+    window.addEventListener('open-project', onOpen);
+    return () => window.removeEventListener('open-project', onOpen);
+  }, []);
 
   return (
     <section id="what-i-did" className="py-24 sm:py-32">

@@ -10,9 +10,13 @@ import Skills from './components/Skills';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CommandPalette from './components/CommandPalette';
+import NotFound from './components/NotFound';
 import { ProximityController } from './components/ProximityText';
 
 export default function App() {
+  const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+
   // Smooth, weighted scrolling (skipped for people who prefer reduced motion)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -24,6 +28,15 @@ export default function App() {
     };
   }, []);
 
+  if (!isHome) {
+    document.title = 'Page not found | Inkaran Kanagalingam';
+    return (
+      <div className="min-h-screen bg-night text-bone">
+        <NotFound />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-night text-bone">
       <a
@@ -33,6 +46,7 @@ export default function App() {
         Skip to content
       </a>
       <ProximityController />
+      <CommandPalette />
       <Navbar />
       <main>
         <Hero />
