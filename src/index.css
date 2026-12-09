@@ -26,6 +26,25 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Arrow cursor over text; hand on anything clickable; text cursor only in form fields */
+  html {
+    cursor: default;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role='button'],
+  [role='option'],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
   ::selection {
     background: var(--color-turmeric);
     color: var(--color-night);
